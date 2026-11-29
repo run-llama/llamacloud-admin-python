@@ -16,7 +16,6 @@ class QuotaManagementListParams(TypedDict, total=False):
     configuration_type: Optional[
         Literal[
             "allow_pay_as_you_go",
-            "limit_agent_coder_daily_usage_usd",
             "limit_agent_deployments",
             "limit_batch_files",
             "limit_classify_input_tokens",
