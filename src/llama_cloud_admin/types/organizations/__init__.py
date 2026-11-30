@@ -19,4 +19,5 @@ from .user_set_access_params import UserSetAccessParams as UserSetAccessParams
 from .user_assign_role_params import UserAssignRoleParams as UserAssignRoleParams
 from .user_add_to_project_params import UserAddToProjectParams as UserAddToProjectParams
 from .user_list_members_response import UserListMembersResponse as UserListMembersResponse
+from .user_query_projects_params import UserQueryProjectsParams as UserQueryProjectsParams
 from .user_list_projects_response import UserListProjectsResponse as UserListProjectsResponse
