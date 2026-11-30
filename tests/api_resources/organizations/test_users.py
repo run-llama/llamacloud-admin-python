@@ -9,7 +9,8 @@ import pytest
 
 from tests.utils import assert_matches_type
 from llama_cloud_admin import LlamaCloudAdmin, AsyncLlamaCloudAdmin
-from llama_cloud_admin.types import UserOrganizationRole
+from llama_cloud_admin.types import Project, UserOrganizationRole
+from llama_cloud_admin.pagination import SyncPaginatedCursor, AsyncPaginatedCursor
 from llama_cloud_admin.types.organizations import (
     MemberAccess,
     UserAddResponse,
@@ -380,6 +381,71 @@ class TestUsers:
                     user_id="",
                     organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_query_projects(self, client: LlamaCloudAdmin) -> None:
+        user = client.organizations.users.query_projects(
+            user_id="user_id",
+            organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(SyncPaginatedCursor[Project], user, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_query_projects_with_all_params(self, client: LlamaCloudAdmin) -> None:
+        user = client.organizations.users.query_projects(
+            user_id="user_id",
+            organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            include_total=True,
+            name="name",
+            page_size=1,
+            page_token="page_token",
+        )
+        assert_matches_type(SyncPaginatedCursor[Project], user, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_query_projects(self, client: LlamaCloudAdmin) -> None:
+        response = client.organizations.users.with_raw_response.query_projects(
+            user_id="user_id",
+            organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        user = response.parse()
+        assert_matches_type(SyncPaginatedCursor[Project], user, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_query_projects(self, client: LlamaCloudAdmin) -> None:
+        with client.organizations.users.with_streaming_response.query_projects(
+            user_id="user_id",
+            organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            user = response.parse()
+            assert_matches_type(SyncPaginatedCursor[Project], user, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_query_projects(self, client: LlamaCloudAdmin) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `organization_id` but received ''"):
+            client.organizations.users.with_raw_response.query_projects(
+                user_id="user_id",
+                organization_id="",
+            )
+
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `user_id` but received ''"):
+            client.organizations.users.with_raw_response.query_projects(
+                user_id="",
+                organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -879,6 +945,71 @@ class TestAsyncUsers:
                     user_id="",
                     organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                 )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_query_projects(self, async_client: AsyncLlamaCloudAdmin) -> None:
+        user = await async_client.organizations.users.query_projects(
+            user_id="user_id",
+            organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+        assert_matches_type(AsyncPaginatedCursor[Project], user, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_query_projects_with_all_params(self, async_client: AsyncLlamaCloudAdmin) -> None:
+        user = await async_client.organizations.users.query_projects(
+            user_id="user_id",
+            organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            include_total=True,
+            name="name",
+            page_size=1,
+            page_token="page_token",
+        )
+        assert_matches_type(AsyncPaginatedCursor[Project], user, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_query_projects(self, async_client: AsyncLlamaCloudAdmin) -> None:
+        response = await async_client.organizations.users.with_raw_response.query_projects(
+            user_id="user_id",
+            organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        user = await response.parse()
+        assert_matches_type(AsyncPaginatedCursor[Project], user, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_query_projects(self, async_client: AsyncLlamaCloudAdmin) -> None:
+        async with async_client.organizations.users.with_streaming_response.query_projects(
+            user_id="user_id",
+            organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            user = await response.parse()
+            assert_matches_type(AsyncPaginatedCursor[Project], user, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_query_projects(self, async_client: AsyncLlamaCloudAdmin) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `organization_id` but received ''"):
+            await async_client.organizations.users.with_raw_response.query_projects(
+                user_id="user_id",
+                organization_id="",
+            )
+
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `user_id` but received ''"):
+            await async_client.organizations.users.with_raw_response.query_projects(
+                user_id="",
+                organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize

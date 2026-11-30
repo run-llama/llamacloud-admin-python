@@ -18,12 +18,15 @@ from ..._response import (
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ..._base_client import make_request_options
+from ...pagination import SyncPaginatedCursor, AsyncPaginatedCursor
+from ..._base_client import AsyncPaginator, make_request_options
+from ...types.project import Project
 from ...types.organizations import (
     user_add_params,
     user_set_access_params,
     user_assign_role_params,
     user_add_to_project_params,
+    user_query_projects_params,
 )
 from ...types.user_organization_role import UserOrganizationRole
 from ...types.organizations.member_access import MemberAccess
@@ -335,6 +338,75 @@ class UsersResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=UserListProjectsResponse,
+        )
+
+    def query_projects(
+        self,
+        user_id: str,
+        *,
+        organization_id: str,
+        include_total: bool | Omit = omit,
+        name: Optional[str] | Omit = omit,
+        page_size: int | Omit = omit,
+        page_token: Optional[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SyncPaginatedCursor[Project]:
+        """
+        List the projects a member of this organization can reach, newest first.
+
+        Requires org admin, and rejects project-scoped API keys. To list your own
+        projects, use `GET /api/v2/projects`.
+
+        Args:
+          include_total: Return `total_size`, a count of every row matching the filter. It is a second
+              query on every page, so it is off unless asked for.
+
+          name: Filter by an exact project name.
+
+          page_size: Number of items per page
+
+          page_token: Cursor from the previous page's `next_page_token`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not organization_id:
+            raise ValueError(f"Expected a non-empty value for `organization_id` but received {organization_id!r}")
+        if not user_id:
+            raise ValueError(f"Expected a non-empty value for `user_id` but received {user_id!r}")
+        return self._get_api_list(
+            path_template(
+                "/api/v2/organizations/{organization_id}/users/{user_id}/projects",
+                organization_id=organization_id,
+                user_id=user_id,
+            ),
+            page=SyncPaginatedCursor[Project],
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "include_total": include_total,
+                        "name": name,
+                        "page_size": page_size,
+                        "page_token": page_token,
+                    },
+                    user_query_projects_params.UserQueryProjectsParams,
+                ),
+            ),
+            model=Project,
         )
 
     @typing_extensions.deprecated("deprecated")
@@ -751,6 +823,75 @@ class AsyncUsersResource(AsyncAPIResource):
             cast_to=UserListProjectsResponse,
         )
 
+    def query_projects(
+        self,
+        user_id: str,
+        *,
+        organization_id: str,
+        include_total: bool | Omit = omit,
+        name: Optional[str] | Omit = omit,
+        page_size: int | Omit = omit,
+        page_token: Optional[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AsyncPaginator[Project, AsyncPaginatedCursor[Project]]:
+        """
+        List the projects a member of this organization can reach, newest first.
+
+        Requires org admin, and rejects project-scoped API keys. To list your own
+        projects, use `GET /api/v2/projects`.
+
+        Args:
+          include_total: Return `total_size`, a count of every row matching the filter. It is a second
+              query on every page, so it is off unless asked for.
+
+          name: Filter by an exact project name.
+
+          page_size: Number of items per page
+
+          page_token: Cursor from the previous page's `next_page_token`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not organization_id:
+            raise ValueError(f"Expected a non-empty value for `organization_id` but received {organization_id!r}")
+        if not user_id:
+            raise ValueError(f"Expected a non-empty value for `user_id` but received {user_id!r}")
+        return self._get_api_list(
+            path_template(
+                "/api/v2/organizations/{organization_id}/users/{user_id}/projects",
+                organization_id=organization_id,
+                user_id=user_id,
+            ),
+            page=AsyncPaginatedCursor[Project],
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "include_total": include_total,
+                        "name": name,
+                        "page_size": page_size,
+                        "page_token": page_token,
+                    },
+                    user_query_projects_params.UserQueryProjectsParams,
+                ),
+            ),
+            model=Project,
+        )
+
     @typing_extensions.deprecated("deprecated")
     async def remove_from_project(
         self,
@@ -890,6 +1031,9 @@ class UsersResourceWithRawResponse:
                 users.list_projects,  # pyright: ignore[reportDeprecated],
             )
         )
+        self.query_projects = to_raw_response_wrapper(
+            users.query_projects,
+        )
         self.remove_from_project = (  # pyright: ignore[reportDeprecated]
             to_raw_response_wrapper(
                 users.remove_from_project,  # pyright: ignore[reportDeprecated],
@@ -929,6 +1073,9 @@ class AsyncUsersResourceWithRawResponse:
             async_to_raw_response_wrapper(
                 users.list_projects,  # pyright: ignore[reportDeprecated],
             )
+        )
+        self.query_projects = async_to_raw_response_wrapper(
+            users.query_projects,
         )
         self.remove_from_project = (  # pyright: ignore[reportDeprecated]
             async_to_raw_response_wrapper(
@@ -970,6 +1117,9 @@ class UsersResourceWithStreamingResponse:
                 users.list_projects,  # pyright: ignore[reportDeprecated],
             )
         )
+        self.query_projects = to_streamed_response_wrapper(
+            users.query_projects,
+        )
         self.remove_from_project = (  # pyright: ignore[reportDeprecated]
             to_streamed_response_wrapper(
                 users.remove_from_project,  # pyright: ignore[reportDeprecated],
@@ -1009,6 +1159,9 @@ class AsyncUsersResourceWithStreamingResponse:
             async_to_streamed_response_wrapper(
                 users.list_projects,  # pyright: ignore[reportDeprecated],
             )
+        )
+        self.query_projects = async_to_streamed_response_wrapper(
+            users.query_projects,
         )
         self.remove_from_project = (  # pyright: ignore[reportDeprecated]
             async_to_streamed_response_wrapper(
