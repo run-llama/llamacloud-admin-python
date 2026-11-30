@@ -23,6 +23,14 @@ from .users import (
     UsersResourceWithStreamingResponse,
     AsyncUsersResourceWithStreamingResponse,
 )
+from .grants import (
+    GrantsResource,
+    AsyncGrantsResource,
+    GrantsResourceWithRawResponse,
+    AsyncGrantsResourceWithRawResponse,
+    GrantsResourceWithStreamingResponse,
+    AsyncGrantsResourceWithStreamingResponse,
+)
 from ...types import (
     organization_list_params,
     organization_create_params,
@@ -55,6 +63,10 @@ class OrganizationsResource(SyncAPIResource):
     @cached_property
     def roles(self) -> RolesResource:
         return RolesResource(self._client)
+
+    @cached_property
+    def grants(self) -> GrantsResource:
+        return GrantsResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> OrganizationsResourceWithRawResponse:
@@ -324,6 +336,10 @@ class AsyncOrganizationsResource(AsyncAPIResource):
     @cached_property
     def roles(self) -> AsyncRolesResource:
         return AsyncRolesResource(self._client)
+
+    @cached_property
+    def grants(self) -> AsyncGrantsResource:
+        return AsyncGrantsResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncOrganizationsResourceWithRawResponse:
@@ -616,6 +632,10 @@ class OrganizationsResourceWithRawResponse:
     def roles(self) -> RolesResourceWithRawResponse:
         return RolesResourceWithRawResponse(self._organizations.roles)
 
+    @cached_property
+    def grants(self) -> GrantsResourceWithRawResponse:
+        return GrantsResourceWithRawResponse(self._organizations.grants)
+
 
 class AsyncOrganizationsResourceWithRawResponse:
     def __init__(self, organizations: AsyncOrganizationsResource) -> None:
@@ -647,6 +667,10 @@ class AsyncOrganizationsResourceWithRawResponse:
     @cached_property
     def roles(self) -> AsyncRolesResourceWithRawResponse:
         return AsyncRolesResourceWithRawResponse(self._organizations.roles)
+
+    @cached_property
+    def grants(self) -> AsyncGrantsResourceWithRawResponse:
+        return AsyncGrantsResourceWithRawResponse(self._organizations.grants)
 
 
 class OrganizationsResourceWithStreamingResponse:
@@ -680,6 +704,10 @@ class OrganizationsResourceWithStreamingResponse:
     def roles(self) -> RolesResourceWithStreamingResponse:
         return RolesResourceWithStreamingResponse(self._organizations.roles)
 
+    @cached_property
+    def grants(self) -> GrantsResourceWithStreamingResponse:
+        return GrantsResourceWithStreamingResponse(self._organizations.grants)
+
 
 class AsyncOrganizationsResourceWithStreamingResponse:
     def __init__(self, organizations: AsyncOrganizationsResource) -> None:
@@ -711,3 +739,7 @@ class AsyncOrganizationsResourceWithStreamingResponse:
     @cached_property
     def roles(self) -> AsyncRolesResourceWithStreamingResponse:
         return AsyncRolesResourceWithStreamingResponse(self._organizations.roles)
+
+    @cached_property
+    def grants(self) -> AsyncGrantsResourceWithStreamingResponse:
+        return AsyncGrantsResourceWithStreamingResponse(self._organizations.grants)
