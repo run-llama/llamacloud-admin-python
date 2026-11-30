@@ -16,6 +16,14 @@ from .users import (
     UsersResourceWithStreamingResponse,
     AsyncUsersResourceWithStreamingResponse,
 )
+from .grants import (
+    GrantsResource,
+    AsyncGrantsResource,
+    GrantsResourceWithRawResponse,
+    AsyncGrantsResourceWithRawResponse,
+    GrantsResourceWithStreamingResponse,
+    AsyncGrantsResourceWithStreamingResponse,
+)
 from .organizations import (
     OrganizationsResource,
     AsyncOrganizationsResource,
@@ -38,6 +46,12 @@ __all__ = [
     "AsyncRolesResourceWithRawResponse",
     "RolesResourceWithStreamingResponse",
     "AsyncRolesResourceWithStreamingResponse",
+    "GrantsResource",
+    "AsyncGrantsResource",
+    "GrantsResourceWithRawResponse",
+    "AsyncGrantsResourceWithRawResponse",
+    "GrantsResourceWithStreamingResponse",
+    "AsyncGrantsResourceWithStreamingResponse",
     "OrganizationsResource",
     "AsyncOrganizationsResource",
     "OrganizationsResourceWithRawResponse",
