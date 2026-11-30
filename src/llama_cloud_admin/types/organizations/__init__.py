@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from .grant import Grant as Grant
+from .member_access import MemberAccess as MemberAccess
 from .project_scope import ProjectScope as ProjectScope
 from .user_principal import UserPrincipal as UserPrincipal
 from .user_add_params import UserAddParams as UserAddParams
@@ -16,7 +17,6 @@ from .grant_create_params import GrantCreateParams as GrantCreateParams
 from .grant_update_params import GrantUpdateParams as GrantUpdateParams
 from .user_set_access_params import UserSetAccessParams as UserSetAccessParams
 from .user_assign_role_params import UserAssignRoleParams as UserAssignRoleParams
-from .user_set_access_response import UserSetAccessResponse as UserSetAccessResponse
 from .user_add_to_project_params import UserAddToProjectParams as UserAddToProjectParams
 from .user_list_members_response import UserListMembersResponse as UserListMembersResponse
 from .user_list_projects_response import UserListProjectsResponse as UserListProjectsResponse

@@ -26,8 +26,8 @@ from ...types.organizations import (
     user_add_to_project_params,
 )
 from ...types.user_organization_role import UserOrganizationRole
+from ...types.organizations.member_access import MemberAccess
 from ...types.organizations.user_add_response import UserAddResponse
-from ...types.organizations.user_set_access_response import UserSetAccessResponse
 from ...types.organizations.user_list_members_response import UserListMembersResponse
 from ...types.organizations.user_list_projects_response import UserListProjectsResponse
 
@@ -399,7 +399,7 @@ class UsersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> UserSetAccessResponse:
+    ) -> MemberAccess:
         """
         Set every role a member holds in the organization, replacing the ones they hold
         now.
@@ -441,7 +441,7 @@ class UsersResource(SyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=UserSetAccessResponse,
+            cast_to=MemberAccess,
         )
 
 
@@ -812,7 +812,7 @@ class AsyncUsersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> UserSetAccessResponse:
+    ) -> MemberAccess:
         """
         Set every role a member holds in the organization, replacing the ones they hold
         now.
@@ -854,7 +854,7 @@ class AsyncUsersResource(AsyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=UserSetAccessResponse,
+            cast_to=MemberAccess,
         )
 
 

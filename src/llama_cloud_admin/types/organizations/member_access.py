@@ -5,10 +5,10 @@ from typing import List
 from .grant import Grant
 from ..._models import BaseModel
 
-__all__ = ["UserSetAccessResponse"]
+__all__ = ["MemberAccess"]
 
 
-class UserSetAccessResponse(BaseModel):
+class MemberAccess(BaseModel):
     """The grants a member holds in an organization after their access was set."""
 
     grants: List[Grant]

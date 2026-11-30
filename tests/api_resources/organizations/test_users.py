@@ -11,8 +11,8 @@ from tests.utils import assert_matches_type
 from llama_cloud_admin import LlamaCloudAdmin, AsyncLlamaCloudAdmin
 from llama_cloud_admin.types import UserOrganizationRole
 from llama_cloud_admin.types.organizations import (
+    MemberAccess,
     UserAddResponse,
-    UserSetAccessResponse,
     UserListMembersResponse,
     UserListProjectsResponse,
 )
@@ -457,7 +457,7 @@ class TestUsers:
             user_id="user_id",
             organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
-        assert_matches_type(UserSetAccessResponse, user, path=["response"])
+        assert_matches_type(MemberAccess, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -473,7 +473,7 @@ class TestUsers:
                 }
             ],
         )
-        assert_matches_type(UserSetAccessResponse, user, path=["response"])
+        assert_matches_type(MemberAccess, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -486,7 +486,7 @@ class TestUsers:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         user = response.parse()
-        assert_matches_type(UserSetAccessResponse, user, path=["response"])
+        assert_matches_type(MemberAccess, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -499,7 +499,7 @@ class TestUsers:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             user = response.parse()
-            assert_matches_type(UserSetAccessResponse, user, path=["response"])
+            assert_matches_type(MemberAccess, user, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -956,7 +956,7 @@ class TestAsyncUsers:
             user_id="user_id",
             organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         )
-        assert_matches_type(UserSetAccessResponse, user, path=["response"])
+        assert_matches_type(MemberAccess, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -972,7 +972,7 @@ class TestAsyncUsers:
                 }
             ],
         )
-        assert_matches_type(UserSetAccessResponse, user, path=["response"])
+        assert_matches_type(MemberAccess, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -985,7 +985,7 @@ class TestAsyncUsers:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         user = await response.parse()
-        assert_matches_type(UserSetAccessResponse, user, path=["response"])
+        assert_matches_type(MemberAccess, user, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -998,7 +998,7 @@ class TestAsyncUsers:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             user = await response.parse()
-            assert_matches_type(UserSetAccessResponse, user, path=["response"])
+            assert_matches_type(MemberAccess, user, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
