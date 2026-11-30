@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import typing_extensions
 from typing import Iterable, Optional
+from typing_extensions import Literal
 
 import httpx
 
@@ -20,11 +21,13 @@ from ..._response import (
 from ..._base_client import make_request_options
 from ...types.organizations import (
     user_add_params,
+    user_set_access_params,
     user_assign_role_params,
     user_add_to_project_params,
 )
 from ...types.user_organization_role import UserOrganizationRole
 from ...types.organizations.user_add_response import UserAddResponse
+from ...types.organizations.user_set_access_response import UserSetAccessResponse
 from ...types.organizations.user_list_members_response import UserListMembersResponse
 from ...types.organizations.user_list_projects_response import UserListProjectsResponse
 
@@ -383,6 +386,64 @@ class UsersResource(SyncAPIResource):
             cast_to=object,
         )
 
+    def set_access(
+        self,
+        user_id: str,
+        *,
+        organization_id: str,
+        organization_role: Optional[Literal["admin", "viewer_v2"]] | Omit = omit,
+        project_roles: Iterable[user_set_access_params.ProjectRole] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> UserSetAccessResponse:
+        """
+        Set every role a member holds in the organization, replacing the ones they hold
+        now.
+
+        The changes apply together or not at all. Returns the member's grants
+        afterwards.
+
+        Args:
+          organization_role: The member's role on the organization, which covers its projects as the role
+              allows. Omit it to give project roles only.
+
+          project_roles: The member's role on each project, beside any organization role.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not organization_id:
+            raise ValueError(f"Expected a non-empty value for `organization_id` but received {organization_id!r}")
+        if not user_id:
+            raise ValueError(f"Expected a non-empty value for `user_id` but received {user_id!r}")
+        return self._put(
+            path_template(
+                "/api/v2/organizations/{organization_id}/users/{user_id}/access",
+                organization_id=organization_id,
+                user_id=user_id,
+            ),
+            body=maybe_transform(
+                {
+                    "organization_role": organization_role,
+                    "project_roles": project_roles,
+                },
+                user_set_access_params.UserSetAccessParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=UserSetAccessResponse,
+        )
+
 
 class AsyncUsersResource(AsyncAPIResource):
     @cached_property
@@ -738,6 +799,64 @@ class AsyncUsersResource(AsyncAPIResource):
             cast_to=object,
         )
 
+    async def set_access(
+        self,
+        user_id: str,
+        *,
+        organization_id: str,
+        organization_role: Optional[Literal["admin", "viewer_v2"]] | Omit = omit,
+        project_roles: Iterable[user_set_access_params.ProjectRole] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> UserSetAccessResponse:
+        """
+        Set every role a member holds in the organization, replacing the ones they hold
+        now.
+
+        The changes apply together or not at all. Returns the member's grants
+        afterwards.
+
+        Args:
+          organization_role: The member's role on the organization, which covers its projects as the role
+              allows. Omit it to give project roles only.
+
+          project_roles: The member's role on each project, beside any organization role.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not organization_id:
+            raise ValueError(f"Expected a non-empty value for `organization_id` but received {organization_id!r}")
+        if not user_id:
+            raise ValueError(f"Expected a non-empty value for `user_id` but received {user_id!r}")
+        return await self._put(
+            path_template(
+                "/api/v2/organizations/{organization_id}/users/{user_id}/access",
+                organization_id=organization_id,
+                user_id=user_id,
+            ),
+            body=await async_maybe_transform(
+                {
+                    "organization_role": organization_role,
+                    "project_roles": project_roles,
+                },
+                user_set_access_params.UserSetAccessParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=UserSetAccessResponse,
+        )
+
 
 class UsersResourceWithRawResponse:
     def __init__(self, users: UsersResource) -> None:
@@ -773,6 +892,9 @@ class UsersResourceWithRawResponse:
             to_raw_response_wrapper(
                 users.remove_from_project,  # pyright: ignore[reportDeprecated],
             )
+        )
+        self.set_access = to_raw_response_wrapper(
+            users.set_access,
         )
 
 
@@ -811,6 +933,9 @@ class AsyncUsersResourceWithRawResponse:
                 users.remove_from_project,  # pyright: ignore[reportDeprecated],
             )
         )
+        self.set_access = async_to_raw_response_wrapper(
+            users.set_access,
+        )
 
 
 class UsersResourceWithStreamingResponse:
@@ -848,6 +973,9 @@ class UsersResourceWithStreamingResponse:
                 users.remove_from_project,  # pyright: ignore[reportDeprecated],
             )
         )
+        self.set_access = to_streamed_response_wrapper(
+            users.set_access,
+        )
 
 
 class AsyncUsersResourceWithStreamingResponse:
@@ -884,4 +1012,7 @@ class AsyncUsersResourceWithStreamingResponse:
             async_to_streamed_response_wrapper(
                 users.remove_from_project,  # pyright: ignore[reportDeprecated],
             )
+        )
+        self.set_access = async_to_streamed_response_wrapper(
+            users.set_access,
         )

@@ -30,6 +30,7 @@ from llama_cloud_admin.types.organizations import (
     UserAddResponse,
     UserListMembersResponse,
     UserListProjectsResponse,
+    UserSetAccessResponse,
 )
 ```
 
@@ -42,6 +43,7 @@ Methods:
 - <code title="get /api/v1/organizations/{organization_id}/users">client.organizations.users.<a href="./src/llama_cloud_admin/resources/organizations/users.py">list_members</a>(organization_id) -> <a href="./src/llama_cloud_admin/types/organizations/user_list_members_response.py">UserListMembersResponse</a></code>
 - <code title="get /api/v1/organizations/{organization_id}/users/{user_id}/projects">client.organizations.users.<a href="./src/llama_cloud_admin/resources/organizations/users.py">list_projects</a>(user_id, \*, organization_id) -> <a href="./src/llama_cloud_admin/types/organizations/user_list_projects_response.py">UserListProjectsResponse</a></code>
 - <code title="delete /api/v1/organizations/{organization_id}/users/{user_id}/projects/{project_id}">client.organizations.users.<a href="./src/llama_cloud_admin/resources/organizations/users.py">remove_from_project</a>(project_id, \*, organization_id, user_id) -> object</code>
+- <code title="put /api/v2/organizations/{organization_id}/users/{user_id}/access">client.organizations.users.<a href="./src/llama_cloud_admin/resources/organizations/users.py">set_access</a>(user_id, \*, organization_id, \*\*<a href="src/llama_cloud_admin/types/organizations/user_set_access_params.py">params</a>) -> <a href="./src/llama_cloud_admin/types/organizations/user_set_access_response.py">UserSetAccessResponse</a></code>
 
 ## Roles
 
@@ -54,6 +56,39 @@ from llama_cloud_admin.types.organizations import RoleListResponse
 Methods:
 
 - <code title="get /api/v1/organizations/{organization_id}/roles">client.organizations.roles.<a href="./src/llama_cloud_admin/resources/organizations/roles.py">list</a>(organization_id) -> <a href="./src/llama_cloud_admin/types/organizations/role_list_response.py">RoleListResponse</a></code>
+
+## Grants
+
+Types:
+
+```python
+from llama_cloud_admin.types.organizations import (
+    Grant,
+    InvitePrincipal,
+    OrganizationScope,
+    ProjectScope,
+    UserPrincipal,
+)
+```
+
+Methods:
+
+- <code title="post /api/v2/organizations/{organization_id}/grants">client.organizations.grants.<a href="./src/llama_cloud_admin/resources/organizations/grants.py">create</a>(organization_id, \*\*<a href="src/llama_cloud_admin/types/organizations/grant_create_params.py">params</a>) -> <a href="./src/llama_cloud_admin/types/organizations/grant.py">Grant</a></code>
+- <code title="put /api/v2/organizations/{organization_id}/grants/{grant_id}">client.organizations.grants.<a href="./src/llama_cloud_admin/resources/organizations/grants.py">update</a>(grant_id, \*, organization_id, \*\*<a href="src/llama_cloud_admin/types/organizations/grant_update_params.py">params</a>) -> <a href="./src/llama_cloud_admin/types/organizations/grant.py">Grant</a></code>
+- <code title="get /api/v2/organizations/{organization_id}/grants">client.organizations.grants.<a href="./src/llama_cloud_admin/resources/organizations/grants.py">list</a>(organization_id, \*\*<a href="src/llama_cloud_admin/types/organizations/grant_list_params.py">params</a>) -> <a href="./src/llama_cloud_admin/types/organizations/grant.py">SyncPaginatedCursor[Grant]</a></code>
+- <code title="delete /api/v2/organizations/{organization_id}/grants/{grant_id}">client.organizations.grants.<a href="./src/llama_cloud_admin/resources/organizations/grants.py">delete</a>(grant_id, \*, organization_id) -> None</code>
+
+# Roles
+
+Types:
+
+```python
+from llama_cloud_admin.types import RoleDefinition, RoleListResponse
+```
+
+Methods:
+
+- <code title="get /api/v2/roles">client.roles.<a href="./src/llama_cloud_admin/resources/roles.py">list</a>() -> <a href="./src/llama_cloud_admin/types/role_list_response.py">RoleListResponse</a></code>
 
 # Projects
 
