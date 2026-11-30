@@ -135,7 +135,9 @@ class UsersResource(SyncAPIResource):
             cast_to=UserAddResponse,
         )
 
-    @typing_extensions.deprecated("deprecated")
+    @typing_extensions.deprecated(
+        "Use `client.organizations.grants.create()` with an explicit role; it returns 409 if they already hold a project role (update that grant instead)"
+    )
     def add_to_project(
         self,
         user_id: str,
@@ -187,7 +189,9 @@ class UsersResource(SyncAPIResource):
             cast_to=object,
         )
 
-    @typing_extensions.deprecated("deprecated")
+    @typing_extensions.deprecated(
+        "Use `client.organizations.grants.update()` for a role they hold, `grants.create()` on a scope where they hold none, or `users.setAccess()` to replace everything they hold, project roles included"
+    )
     def assign_role(
         self,
         path_organization_id: str,
@@ -294,7 +298,9 @@ class UsersResource(SyncAPIResource):
             cast_to=UserListMembersResponse,
         )
 
-    @typing_extensions.deprecated("deprecated")
+    @typing_extensions.deprecated(
+        "Use `client.organizations.users.queryProjects()`, which requires org admin; to list your own projects, use `client.projects.list()`"
+    )
     def list_projects(
         self,
         user_id: str,
@@ -409,7 +415,9 @@ class UsersResource(SyncAPIResource):
             model=Project,
         )
 
-    @typing_extensions.deprecated("deprecated")
+    @typing_extensions.deprecated(
+        "Find the grant with `client.organizations.grants.list()`, then call `grants.delete()`; deleting a member's last grant returns 409 (remove the member instead)"
+    )
     def remove_from_project(
         self,
         project_id: str,
@@ -616,7 +624,9 @@ class AsyncUsersResource(AsyncAPIResource):
             cast_to=UserAddResponse,
         )
 
-    @typing_extensions.deprecated("deprecated")
+    @typing_extensions.deprecated(
+        "Use `client.organizations.grants.create()` with an explicit role; it returns 409 if they already hold a project role (update that grant instead)"
+    )
     async def add_to_project(
         self,
         user_id: str,
@@ -670,7 +680,9 @@ class AsyncUsersResource(AsyncAPIResource):
             cast_to=object,
         )
 
-    @typing_extensions.deprecated("deprecated")
+    @typing_extensions.deprecated(
+        "Use `client.organizations.grants.update()` for a role they hold, `grants.create()` on a scope where they hold none, or `users.setAccess()` to replace everything they hold, project roles included"
+    )
     async def assign_role(
         self,
         path_organization_id: str,
@@ -777,7 +789,9 @@ class AsyncUsersResource(AsyncAPIResource):
             cast_to=UserListMembersResponse,
         )
 
-    @typing_extensions.deprecated("deprecated")
+    @typing_extensions.deprecated(
+        "Use `client.organizations.users.queryProjects()`, which requires org admin; to list your own projects, use `client.projects.list()`"
+    )
     async def list_projects(
         self,
         user_id: str,
@@ -892,7 +906,9 @@ class AsyncUsersResource(AsyncAPIResource):
             model=Project,
         )
 
-    @typing_extensions.deprecated("deprecated")
+    @typing_extensions.deprecated(
+        "Find the grant with `client.organizations.grants.list()`, then call `grants.delete()`; deleting a member's last grant returns 409 (remove the member instead)"
+    )
     async def remove_from_project(
         self,
         project_id: str,
