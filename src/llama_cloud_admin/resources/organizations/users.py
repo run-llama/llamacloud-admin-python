@@ -129,6 +129,7 @@ class UsersResource(SyncAPIResource):
             cast_to=UserAddResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def add_to_project(
         self,
         user_id: str,
@@ -144,6 +145,12 @@ class UsersResource(SyncAPIResource):
     ) -> object:
         """
         Add a user to a project.
+
+        Deprecated: grant the member a project role with
+        `POST /api/v2/organizations/{organization_id}/grants`, which takes the role
+        explicitly. It returns 409 when they already hold a role on the project (change
+        that grant with `PUT …/grants/{grant_id}`), 404 for someone not yet in the
+        organization (add them first), and 400 for your own access.
 
         Args:
           extra_headers: Send extra headers
@@ -174,6 +181,7 @@ class UsersResource(SyncAPIResource):
             cast_to=object,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def assign_role(
         self,
         path_organization_id: str,
@@ -192,6 +200,14 @@ class UsersResource(SyncAPIResource):
         """
         Assign a role to a user in an organization, optionally limited to some of its
         projects.
+
+        Deprecated: to change one role, use
+        `PUT /api/v2/organizations/{organization_id}/grants/{grant_id}` (or
+        `POST …/grants` on a scope where they hold no role). To set everything a member
+        holds, use `PUT …/users/{user_id}/access`, which replaces their project roles
+        too, where this route with no `project_ids` kept them. Both take only `admin`
+        and `viewer_v2`, and return 404 for someone with no access to the organization
+        yet (add them first).
 
         Args:
           body_organization_id: The organization's ID.
@@ -317,6 +333,7 @@ class UsersResource(SyncAPIResource):
             cast_to=UserListProjectsResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     def remove_from_project(
         self,
         project_id: str,
@@ -332,6 +349,11 @@ class UsersResource(SyncAPIResource):
     ) -> object:
         """
         Remove a user from a project.
+
+        Deprecated: find the member's grant on the project with
+        `GET /api/v2/organizations/{organization_id}/grants?user_id=…&project_id=…`,
+        then `DELETE …/grants/{grant_id}`. Deleting a member's last grant returns 409
+        (remove the member instead), and your own grant returns 400.
 
         Args:
           extra_headers: Send extra headers
@@ -460,6 +482,7 @@ class AsyncUsersResource(AsyncAPIResource):
             cast_to=UserAddResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def add_to_project(
         self,
         user_id: str,
@@ -475,6 +498,12 @@ class AsyncUsersResource(AsyncAPIResource):
     ) -> object:
         """
         Add a user to a project.
+
+        Deprecated: grant the member a project role with
+        `POST /api/v2/organizations/{organization_id}/grants`, which takes the role
+        explicitly. It returns 409 when they already hold a role on the project (change
+        that grant with `PUT …/grants/{grant_id}`), 404 for someone not yet in the
+        organization (add them first), and 400 for your own access.
 
         Args:
           extra_headers: Send extra headers
@@ -507,6 +536,7 @@ class AsyncUsersResource(AsyncAPIResource):
             cast_to=object,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def assign_role(
         self,
         path_organization_id: str,
@@ -525,6 +555,14 @@ class AsyncUsersResource(AsyncAPIResource):
         """
         Assign a role to a user in an organization, optionally limited to some of its
         projects.
+
+        Deprecated: to change one role, use
+        `PUT /api/v2/organizations/{organization_id}/grants/{grant_id}` (or
+        `POST …/grants` on a scope where they hold no role). To set everything a member
+        holds, use `PUT …/users/{user_id}/access`, which replaces their project roles
+        too, where this route with no `project_ids` kept them. Both take only `admin`
+        and `viewer_v2`, and return 404 for someone with no access to the organization
+        yet (add them first).
 
         Args:
           body_organization_id: The organization's ID.
@@ -650,6 +688,7 @@ class AsyncUsersResource(AsyncAPIResource):
             cast_to=UserListProjectsResponse,
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def remove_from_project(
         self,
         project_id: str,
@@ -665,6 +704,11 @@ class AsyncUsersResource(AsyncAPIResource):
     ) -> object:
         """
         Remove a user from a project.
+
+        Deprecated: find the member's grant on the project with
+        `GET /api/v2/organizations/{organization_id}/grants?user_id=…&project_id=…`,
+        then `DELETE …/grants/{grant_id}`. Deleting a member's last grant returns 409
+        (remove the member instead), and your own grant returns 400.
 
         Args:
           extra_headers: Send extra headers
@@ -705,11 +749,15 @@ class UsersResourceWithRawResponse:
         self.add = to_raw_response_wrapper(
             users.add,
         )
-        self.add_to_project = to_raw_response_wrapper(
-            users.add_to_project,
+        self.add_to_project = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                users.add_to_project,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.assign_role = to_raw_response_wrapper(
-            users.assign_role,
+        self.assign_role = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                users.assign_role,  # pyright: ignore[reportDeprecated],
+            )
         )
         self.list_members = (  # pyright: ignore[reportDeprecated]
             to_raw_response_wrapper(
@@ -721,8 +769,10 @@ class UsersResourceWithRawResponse:
                 users.list_projects,  # pyright: ignore[reportDeprecated],
             )
         )
-        self.remove_from_project = to_raw_response_wrapper(
-            users.remove_from_project,
+        self.remove_from_project = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                users.remove_from_project,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -736,11 +786,15 @@ class AsyncUsersResourceWithRawResponse:
         self.add = async_to_raw_response_wrapper(
             users.add,
         )
-        self.add_to_project = async_to_raw_response_wrapper(
-            users.add_to_project,
+        self.add_to_project = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                users.add_to_project,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.assign_role = async_to_raw_response_wrapper(
-            users.assign_role,
+        self.assign_role = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                users.assign_role,  # pyright: ignore[reportDeprecated],
+            )
         )
         self.list_members = (  # pyright: ignore[reportDeprecated]
             async_to_raw_response_wrapper(
@@ -752,8 +806,10 @@ class AsyncUsersResourceWithRawResponse:
                 users.list_projects,  # pyright: ignore[reportDeprecated],
             )
         )
-        self.remove_from_project = async_to_raw_response_wrapper(
-            users.remove_from_project,
+        self.remove_from_project = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                users.remove_from_project,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -767,11 +823,15 @@ class UsersResourceWithStreamingResponse:
         self.add = to_streamed_response_wrapper(
             users.add,
         )
-        self.add_to_project = to_streamed_response_wrapper(
-            users.add_to_project,
+        self.add_to_project = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                users.add_to_project,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.assign_role = to_streamed_response_wrapper(
-            users.assign_role,
+        self.assign_role = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                users.assign_role,  # pyright: ignore[reportDeprecated],
+            )
         )
         self.list_members = (  # pyright: ignore[reportDeprecated]
             to_streamed_response_wrapper(
@@ -783,8 +843,10 @@ class UsersResourceWithStreamingResponse:
                 users.list_projects,  # pyright: ignore[reportDeprecated],
             )
         )
-        self.remove_from_project = to_streamed_response_wrapper(
-            users.remove_from_project,
+        self.remove_from_project = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                users.remove_from_project,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -798,11 +860,15 @@ class AsyncUsersResourceWithStreamingResponse:
         self.add = async_to_streamed_response_wrapper(
             users.add,
         )
-        self.add_to_project = async_to_streamed_response_wrapper(
-            users.add_to_project,
+        self.add_to_project = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                users.add_to_project,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.assign_role = async_to_streamed_response_wrapper(
-            users.assign_role,
+        self.assign_role = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                users.assign_role,  # pyright: ignore[reportDeprecated],
+            )
         )
         self.list_members = (  # pyright: ignore[reportDeprecated]
             async_to_streamed_response_wrapper(
@@ -814,6 +880,8 @@ class AsyncUsersResourceWithStreamingResponse:
                 users.list_projects,  # pyright: ignore[reportDeprecated],
             )
         )
-        self.remove_from_project = async_to_streamed_response_wrapper(
-            users.remove_from_project,
+        self.remove_from_project = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                users.remove_from_project,  # pyright: ignore[reportDeprecated],
+            )
         )
