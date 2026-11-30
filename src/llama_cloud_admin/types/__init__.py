@@ -8,7 +8,9 @@ from .api_key import APIKey as APIKey
 from .project import Project as Project
 from .organization import Organization as Organization
 from .usage_and_plan import UsageAndPlan as UsageAndPlan
+from .role_definition import RoleDefinition as RoleDefinition
 from .project_get_params import ProjectGetParams as ProjectGetParams
+from .role_list_response import RoleListResponse as RoleListResponse
 from .api_key_list_params import APIKeyListParams as APIKeyListParams
 from .organization_member import OrganizationMember as OrganizationMember
 from .project_list_params import ProjectListParams as ProjectListParams
