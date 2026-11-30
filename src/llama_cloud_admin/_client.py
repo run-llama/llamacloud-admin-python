@@ -35,7 +35,8 @@ from ._base_client import (
 )
 
 if TYPE_CHECKING:
-    from .resources import admin, invites, api_keys, projects, organizations, quota_management
+    from .resources import admin, roles, invites, api_keys, projects, organizations, quota_management
+    from .resources.roles import RolesResource, AsyncRolesResource
     from .resources.invites import InvitesResource, AsyncInvitesResource
     from .resources.api_keys import APIKeysResource, AsyncAPIKeysResource
     from .resources.projects import ProjectsResource, AsyncProjectsResource
@@ -124,6 +125,12 @@ class LlamaCloudAdmin(SyncAPIClient):
         from .resources.organizations import OrganizationsResource
 
         return OrganizationsResource(self)
+
+    @cached_property
+    def roles(self) -> RolesResource:
+        from .resources.roles import RolesResource
+
+        return RolesResource(self)
 
     @cached_property
     def projects(self) -> ProjectsResource:
@@ -339,6 +346,12 @@ class AsyncLlamaCloudAdmin(AsyncAPIClient):
         return AsyncOrganizationsResource(self)
 
     @cached_property
+    def roles(self) -> AsyncRolesResource:
+        from .resources.roles import AsyncRolesResource
+
+        return AsyncRolesResource(self)
+
+    @cached_property
     def projects(self) -> AsyncProjectsResource:
         from .resources.projects import AsyncProjectsResource
 
@@ -494,6 +507,12 @@ class LlamaCloudAdminWithRawResponse:
         return OrganizationsResourceWithRawResponse(self._client.organizations)
 
     @cached_property
+    def roles(self) -> roles.RolesResourceWithRawResponse:
+        from .resources.roles import RolesResourceWithRawResponse
+
+        return RolesResourceWithRawResponse(self._client.roles)
+
+    @cached_property
     def projects(self) -> projects.ProjectsResourceWithRawResponse:
         from .resources.projects import ProjectsResourceWithRawResponse
 
@@ -535,6 +554,12 @@ class AsyncLlamaCloudAdminWithRawResponse:
         from .resources.organizations import AsyncOrganizationsResourceWithRawResponse
 
         return AsyncOrganizationsResourceWithRawResponse(self._client.organizations)
+
+    @cached_property
+    def roles(self) -> roles.AsyncRolesResourceWithRawResponse:
+        from .resources.roles import AsyncRolesResourceWithRawResponse
+
+        return AsyncRolesResourceWithRawResponse(self._client.roles)
 
     @cached_property
     def projects(self) -> projects.AsyncProjectsResourceWithRawResponse:
@@ -580,6 +605,12 @@ class LlamaCloudAdminWithStreamedResponse:
         return OrganizationsResourceWithStreamingResponse(self._client.organizations)
 
     @cached_property
+    def roles(self) -> roles.RolesResourceWithStreamingResponse:
+        from .resources.roles import RolesResourceWithStreamingResponse
+
+        return RolesResourceWithStreamingResponse(self._client.roles)
+
+    @cached_property
     def projects(self) -> projects.ProjectsResourceWithStreamingResponse:
         from .resources.projects import ProjectsResourceWithStreamingResponse
 
@@ -621,6 +652,12 @@ class AsyncLlamaCloudAdminWithStreamedResponse:
         from .resources.organizations import AsyncOrganizationsResourceWithStreamingResponse
 
         return AsyncOrganizationsResourceWithStreamingResponse(self._client.organizations)
+
+    @cached_property
+    def roles(self) -> roles.AsyncRolesResourceWithStreamingResponse:
+        from .resources.roles import AsyncRolesResourceWithStreamingResponse
+
+        return AsyncRolesResourceWithStreamingResponse(self._client.roles)
 
     @cached_property
     def projects(self) -> projects.AsyncProjectsResourceWithStreamingResponse:
