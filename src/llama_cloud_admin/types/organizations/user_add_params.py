@@ -27,7 +27,10 @@ class Body(TypedDict, total=False):
     """The role to give the user, by name. Set this or `role_id`, not both."""
 
     role_id: Optional[str]
-    """The role ID to assign to the user."""
+    """The role ID to assign to the user.
+
+    Deprecated: use `role`, which names the role.
+    """
 
     user_id: Optional[str]
     """The user's ID."""

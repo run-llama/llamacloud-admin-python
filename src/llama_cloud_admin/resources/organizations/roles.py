@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import typing_extensions
+
 import httpx
 
 from ..._types import Body, Query, Headers, NotGiven, not_given
@@ -40,6 +42,7 @@ class RolesResource(SyncAPIResource):
         """
         return RolesResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("deprecated")
     def list(
         self,
         organization_id: str,
@@ -53,6 +56,9 @@ class RolesResource(SyncAPIResource):
     ) -> RoleListResponse:
         """
         List all roles in an organization.
+
+        Deprecated: use `GET /api/v2/roles`, which names each role per scope with its
+        permissions. Grants take role names, so no role id is needed.
 
         Args:
           extra_headers: Send extra headers
@@ -94,6 +100,7 @@ class AsyncRolesResource(AsyncAPIResource):
         """
         return AsyncRolesResourceWithStreamingResponse(self)
 
+    @typing_extensions.deprecated("deprecated")
     async def list(
         self,
         organization_id: str,
@@ -107,6 +114,9 @@ class AsyncRolesResource(AsyncAPIResource):
     ) -> RoleListResponse:
         """
         List all roles in an organization.
+
+        Deprecated: use `GET /api/v2/roles`, which names each role per scope with its
+        permissions. Grants take role names, so no role id is needed.
 
         Args:
           extra_headers: Send extra headers
@@ -132,8 +142,10 @@ class RolesResourceWithRawResponse:
     def __init__(self, roles: RolesResource) -> None:
         self._roles = roles
 
-        self.list = to_raw_response_wrapper(
-            roles.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                roles.list,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -141,8 +153,10 @@ class AsyncRolesResourceWithRawResponse:
     def __init__(self, roles: AsyncRolesResource) -> None:
         self._roles = roles
 
-        self.list = async_to_raw_response_wrapper(
-            roles.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                roles.list,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -150,8 +164,10 @@ class RolesResourceWithStreamingResponse:
     def __init__(self, roles: RolesResource) -> None:
         self._roles = roles
 
-        self.list = to_streamed_response_wrapper(
-            roles.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                roles.list,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -159,6 +175,8 @@ class AsyncRolesResourceWithStreamingResponse:
     def __init__(self, roles: AsyncRolesResource) -> None:
         self._roles = roles
 
-        self.list = async_to_streamed_response_wrapper(
-            roles.list,
+        self.list = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                roles.list,  # pyright: ignore[reportDeprecated],
+            )
         )
