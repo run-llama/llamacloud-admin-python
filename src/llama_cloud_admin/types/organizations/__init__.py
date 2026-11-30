@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 from .grant import Grant as Grant
+from .project_scope import ProjectScope as ProjectScope
+from .user_principal import UserPrincipal as UserPrincipal
 from .user_add_params import UserAddParams as UserAddParams
+from .invite_principal import InvitePrincipal as InvitePrincipal
 from .grant_list_params import GrantListParams as GrantListParams
 from .user_add_response import UserAddResponse as UserAddResponse
+from .organization_scope import OrganizationScope as OrganizationScope
 from .role_list_response import RoleListResponse as RoleListResponse
 from .user_delete_params import UserDeleteParams as UserDeleteParams
 from .grant_create_params import GrantCreateParams as GrantCreateParams

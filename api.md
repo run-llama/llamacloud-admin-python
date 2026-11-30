@@ -62,7 +62,13 @@ Methods:
 Types:
 
 ```python
-from llama_cloud_admin.types.organizations import Grant
+from llama_cloud_admin.types.organizations import (
+    Grant,
+    InvitePrincipal,
+    OrganizationScope,
+    ProjectScope,
+    UserPrincipal,
+)
 ```
 
 Methods:
