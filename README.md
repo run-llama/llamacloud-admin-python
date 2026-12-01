@@ -42,10 +42,9 @@ client = LlamaCloudAdmin(
     # base_url="https://llamacloud.example.com",
 )
 
-page = client.organizations.grants.list(
-    organization_id="my-organization-id",
+organization_members = client.organizations.users.list_members(
+    "my-organization-id",
 )
-print(page.items)
 ```
 
 While you can provide an `api_key` keyword argument,
@@ -68,10 +67,9 @@ client = AsyncLlamaCloudAdmin(
 
 
 async def main() -> None:
-    page = await client.organizations.grants.list(
-        organization_id="my-organization-id",
+    organization_members = await client.organizations.users.list_members(
+        "my-organization-id",
     )
-    print(page.items)
 
 
 asyncio.run(main())
@@ -103,10 +101,9 @@ async def main() -> None:
         api_key=os.environ.get("LLAMA_CLOUD_API_KEY"),  # This is the default and can be omitted
         http_client=DefaultAioHttpClient(),
     ) as client:
-        page = await client.organizations.grants.list(
-            organization_id="my-organization-id",
+        organization_members = await client.organizations.users.list_members(
+            "my-organization-id",
         )
-        print(page.items)
 
 
 asyncio.run(main())
