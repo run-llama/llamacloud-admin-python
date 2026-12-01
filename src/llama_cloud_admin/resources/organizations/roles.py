@@ -42,7 +42,9 @@ class RolesResource(SyncAPIResource):
         """
         return RolesResourceWithStreamingResponse(self)
 
-    @typing_extensions.deprecated("deprecated")
+    @typing_extensions.deprecated(
+        "Use the top-level `client.roles.list()`; grants take role names, so no role id is needed"
+    )
     def list(
         self,
         organization_id: str,
@@ -100,7 +102,9 @@ class AsyncRolesResource(AsyncAPIResource):
         """
         return AsyncRolesResourceWithStreamingResponse(self)
 
-    @typing_extensions.deprecated("deprecated")
+    @typing_extensions.deprecated(
+        "Use the top-level `client.roles.list()`; grants take role names, so no role id is needed"
+    )
     async def list(
         self,
         organization_id: str,
