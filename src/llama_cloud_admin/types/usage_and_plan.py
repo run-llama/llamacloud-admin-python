@@ -227,6 +227,10 @@ class Usage(BaseModel):
     """
 
     total_users: Optional[int] = None
+    """Distinct users and pending invites with access to the organization.
+
+    Only computed when requested with include=user_counts.
+    """
 
 
 class UsageAndPlan(BaseModel):
