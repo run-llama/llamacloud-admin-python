@@ -284,7 +284,7 @@ class OrganizationsResource(SyncAPIResource):
         organization_id: str,
         *,
         get_current_invoice_total: bool | Omit = omit,
-        include: List[Literal["offers", "payment_failures"]] | Omit = omit,
+        include: List[Literal["offers", "payment_failures", "user_counts"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -295,8 +295,9 @@ class OrganizationsResource(SyncAPIResource):
         """Get usage for a specific organization.
 
         Pass `include=offers` to also compute
-        upgrade-offer eligibility, and `include=payment_failures` to also list the
-        plan's newest active payment failures.
+        upgrade-offer eligibility, `include=payment_failures` to also list the plan's
+        newest active payment failures, and `include=user_counts` to also compute the
+        organization's seat count.
 
         Args:
           extra_headers: Send extra headers
@@ -557,7 +558,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
         organization_id: str,
         *,
         get_current_invoice_total: bool | Omit = omit,
-        include: List[Literal["offers", "payment_failures"]] | Omit = omit,
+        include: List[Literal["offers", "payment_failures", "user_counts"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -568,8 +569,9 @@ class AsyncOrganizationsResource(AsyncAPIResource):
         """Get usage for a specific organization.
 
         Pass `include=offers` to also compute
-        upgrade-offer eligibility, and `include=payment_failures` to also list the
-        plan's newest active payment failures.
+        upgrade-offer eligibility, `include=payment_failures` to also list the plan's
+        newest active payment failures, and `include=user_counts` to also compute the
+        organization's seat count.
 
         Args:
           extra_headers: Send extra headers
