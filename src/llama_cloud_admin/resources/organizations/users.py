@@ -313,13 +313,14 @@ class UsersResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> UserListProjectsResponse:
-        """
-        List all projects for a user in an organization.
+        """List all projects for a user in an organization.
+
+        Requires org admin, and rejects
+        project-scoped API keys.
 
         Deprecated: use
         `GET /api/v2/organizations/{organization_id}/users/{user_id}/projects`, which is
-        paginated, requires org admin and rejects project-scoped API keys, where this
-        route admits any member. To list your own projects, use `GET /api/v2/projects`.
+        paginated. To list your own projects, use `GET /api/v2/projects`.
 
         Args:
           extra_headers: Send extra headers
@@ -804,13 +805,14 @@ class AsyncUsersResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> UserListProjectsResponse:
-        """
-        List all projects for a user in an organization.
+        """List all projects for a user in an organization.
+
+        Requires org admin, and rejects
+        project-scoped API keys.
 
         Deprecated: use
         `GET /api/v2/organizations/{organization_id}/users/{user_id}/projects`, which is
-        paginated, requires org admin and rejects project-scoped API keys, where this
-        route admits any member. To list your own projects, use `GET /api/v2/projects`.
+        paginated. To list your own projects, use `GET /api/v2/projects`.
 
         Args:
           extra_headers: Send extra headers
