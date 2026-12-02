@@ -176,8 +176,8 @@ class APIKeysResource(SyncAPIResource):
 
         Revoking a project key takes access away from everyone using it, so it needs
         key-management permission on that project. Your own unscoped keys need only that
-        you own them. A project-scoped key revokes only within its own project, unscoped
-        keys included.
+        you own them, except that an API key with a role revokes only itself. A
+        project-scoped key revokes only within its own project, unscoped keys included.
 
         Args:
           extra_headers: Send extra headers
@@ -348,8 +348,8 @@ class AsyncAPIKeysResource(AsyncAPIResource):
 
         Revoking a project key takes access away from everyone using it, so it needs
         key-management permission on that project. Your own unscoped keys need only that
-        you own them. A project-scoped key revokes only within its own project, unscoped
-        keys included.
+        you own them, except that an API key with a role revokes only itself. A
+        project-scoped key revokes only within its own project, unscoped keys included.
 
         Args:
           extra_headers: Send extra headers
