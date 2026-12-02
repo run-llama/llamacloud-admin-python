@@ -272,8 +272,10 @@ class UsersResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> UserListMembersResponse:
-        """
-        Get all users in an organization.
+        """Get all users in an organization.
+
+        Requires a role on the organization, and
+        rejects project-scoped API keys.
 
         Deprecated: use `GET /api/v2/organizations/{organization_id}/users`, which is
         paginated. This one collapses grants to members in memory after reading up to
@@ -764,8 +766,10 @@ class AsyncUsersResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> UserListMembersResponse:
-        """
-        Get all users in an organization.
+        """Get all users in an organization.
+
+        Requires a role on the organization, and
+        rejects project-scoped API keys.
 
         Deprecated: use `GET /api/v2/organizations/{organization_id}/users`, which is
         paginated. This one collapses grants to members in memory after reading up to
