@@ -29,6 +29,7 @@ class UsageMetricAggregateParams(TypedDict, total=False):
                 "chart_parsing_plus",
                 "chat_message_sent",
                 "confidence_score_high",
+                "custom_prompt_pages",
                 "directory_count_snapshot",
                 "directory_file_count_snapshot",
                 "directory_files_exported",
