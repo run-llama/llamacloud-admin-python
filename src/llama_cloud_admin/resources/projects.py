@@ -55,6 +55,7 @@ class ProjectsResource(SyncAPIResource):
         *,
         organization_id: str,
         name: str,
+        external_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -68,6 +69,8 @@ class ProjectsResource(SyncAPIResource):
         Args:
           name: The project's display name.
 
+          external_id: Caller-assigned external tenant ID, unique within the organization.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -78,7 +81,13 @@ class ProjectsResource(SyncAPIResource):
         """
         return self._post(
             "/api/v2/projects",
-            body=maybe_transform({"name": name}, project_create_params.ProjectCreateParams),
+            body=maybe_transform(
+                {
+                    "name": name,
+                    "external_id": external_id,
+                },
+                project_create_params.ProjectCreateParams,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -95,6 +104,7 @@ class ProjectsResource(SyncAPIResource):
         *,
         name: str,
         organization_id: Optional[str] | Omit = omit,
+        external_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -108,6 +118,8 @@ class ProjectsResource(SyncAPIResource):
         Args:
           name: The project's new display name.
 
+          external_id: Caller-assigned external tenant ID. Omit to leave unchanged; null clears it.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -120,7 +132,13 @@ class ProjectsResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `project_id` but received {project_id!r}")
         return self._put(
             path_template("/api/v2/projects/{project_id}", project_id=project_id),
-            body=maybe_transform({"name": name}, project_update_params.ProjectUpdateParams),
+            body=maybe_transform(
+                {
+                    "name": name,
+                    "external_id": external_id,
+                },
+                project_update_params.ProjectUpdateParams,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -134,6 +152,7 @@ class ProjectsResource(SyncAPIResource):
     def list(
         self,
         *,
+        external_id: Optional[str] | Omit = omit,
         name: Optional[str] | Omit = omit,
         organization_id: Optional[str] | Omit = omit,
         page_size: Optional[int] | Omit = omit,
@@ -169,6 +188,7 @@ class ProjectsResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "external_id": external_id,
                         "name": name,
                         "organization_id": organization_id,
                         "page_size": page_size,
@@ -283,6 +303,7 @@ class AsyncProjectsResource(AsyncAPIResource):
         *,
         organization_id: str,
         name: str,
+        external_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -296,6 +317,8 @@ class AsyncProjectsResource(AsyncAPIResource):
         Args:
           name: The project's display name.
 
+          external_id: Caller-assigned external tenant ID, unique within the organization.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -306,7 +329,13 @@ class AsyncProjectsResource(AsyncAPIResource):
         """
         return await self._post(
             "/api/v2/projects",
-            body=await async_maybe_transform({"name": name}, project_create_params.ProjectCreateParams),
+            body=await async_maybe_transform(
+                {
+                    "name": name,
+                    "external_id": external_id,
+                },
+                project_create_params.ProjectCreateParams,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -325,6 +354,7 @@ class AsyncProjectsResource(AsyncAPIResource):
         *,
         name: str,
         organization_id: Optional[str] | Omit = omit,
+        external_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -338,6 +368,8 @@ class AsyncProjectsResource(AsyncAPIResource):
         Args:
           name: The project's new display name.
 
+          external_id: Caller-assigned external tenant ID. Omit to leave unchanged; null clears it.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -350,7 +382,13 @@ class AsyncProjectsResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `project_id` but received {project_id!r}")
         return await self._put(
             path_template("/api/v2/projects/{project_id}", project_id=project_id),
-            body=await async_maybe_transform({"name": name}, project_update_params.ProjectUpdateParams),
+            body=await async_maybe_transform(
+                {
+                    "name": name,
+                    "external_id": external_id,
+                },
+                project_update_params.ProjectUpdateParams,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -366,6 +404,7 @@ class AsyncProjectsResource(AsyncAPIResource):
     def list(
         self,
         *,
+        external_id: Optional[str] | Omit = omit,
         name: Optional[str] | Omit = omit,
         organization_id: Optional[str] | Omit = omit,
         page_size: Optional[int] | Omit = omit,
@@ -401,6 +440,7 @@ class AsyncProjectsResource(AsyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "external_id": external_id,
                         "name": name,
                         "organization_id": organization_id,
                         "page_size": page_size,

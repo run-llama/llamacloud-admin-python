@@ -13,3 +13,6 @@ class ProjectUpdateParams(TypedDict, total=False):
     """The project's new display name."""
 
     organization_id: Optional[str]
+
+    external_id: Optional[str]
+    """Caller-assigned external tenant ID. Omit to leave unchanged; null clears it."""

@@ -31,6 +31,16 @@ class TestProjects:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    def test_method_create_with_all_params(self, client: LlamaCloudAdmin) -> None:
+        project = client.projects.create(
+            organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            name="x",
+            external_id="external_id",
+        )
+        assert_matches_type(Project, project, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     def test_raw_response_create(self, client: LlamaCloudAdmin) -> None:
         response = client.projects.with_raw_response.create(
             organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -73,6 +83,7 @@ class TestProjects:
             project_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             name="x",
             organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            external_id="external_id",
         )
         assert_matches_type(Project, project, path=["response"])
 
@@ -123,6 +134,7 @@ class TestProjects:
     @parametrize
     def test_method_list_with_all_params(self, client: LlamaCloudAdmin) -> None:
         project = client.projects.list(
+            external_id="external_id",
             name="name",
             organization_id="organization_id",
             page_size=1,
@@ -271,6 +283,16 @@ class TestAsyncProjects:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
+    async def test_method_create_with_all_params(self, async_client: AsyncLlamaCloudAdmin) -> None:
+        project = await async_client.projects.create(
+            organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            name="x",
+            external_id="external_id",
+        )
+        assert_matches_type(Project, project, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
     async def test_raw_response_create(self, async_client: AsyncLlamaCloudAdmin) -> None:
         response = await async_client.projects.with_raw_response.create(
             organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -313,6 +335,7 @@ class TestAsyncProjects:
             project_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             name="x",
             organization_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            external_id="external_id",
         )
         assert_matches_type(Project, project, path=["response"])
 
@@ -363,6 +386,7 @@ class TestAsyncProjects:
     @parametrize
     async def test_method_list_with_all_params(self, async_client: AsyncLlamaCloudAdmin) -> None:
         project = await async_client.projects.list(
+            external_id="external_id",
             name="name",
             organization_id="organization_id",
             page_size=1,
