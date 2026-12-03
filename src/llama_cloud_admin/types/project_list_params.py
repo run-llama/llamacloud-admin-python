@@ -9,6 +9,8 @@ __all__ = ["ProjectListParams"]
 
 
 class ProjectListParams(TypedDict, total=False):
+    external_id: Optional[str]
+
     name: Optional[str]
 
     organization_id: Optional[str]
