@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from typing import Optional
 from typing_extensions import Required, TypedDict
 
 __all__ = ["ProjectCreateParams"]
@@ -12,3 +13,6 @@ class ProjectCreateParams(TypedDict, total=False):
 
     name: Required[str]
     """The project's display name."""
+
+    external_id: Optional[str]
+    """Caller-assigned external tenant ID, unique within the organization."""
