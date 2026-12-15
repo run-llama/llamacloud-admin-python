@@ -55,6 +55,9 @@ class UsageMetricAggregateParams(TypedDict, total=False):
                 "spreadsheet_regions_extracted",
                 "stored_file_count",
                 "stored_file_mb",
+                "synth_data_anchor_templates",
+                "synth_data_design_variants",
+                "synth_data_pages_generated",
             ]
         ]
     ]
