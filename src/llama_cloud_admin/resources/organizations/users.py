@@ -372,8 +372,8 @@ class UsersResource(SyncAPIResource):
         projects, use `GET /api/v2/projects`.
 
         Args:
-          include_total: Return `total_size`, a count of every row matching the filter. It is a second
-              query on every page, so it is off unless asked for.
+          include_total: Include `total_size`, the count of matching items. Adds latency, so leave it off
+              unless you need it.
 
           name: Filter by an exact project name.
 
@@ -489,7 +489,8 @@ class UsersResource(SyncAPIResource):
         now.
 
         The changes apply together or not at all. Returns the member's grants
-        afterwards.
+        afterwards. Needs the `admin` role on the organization: other members get 404,
+        as if it didn't exist, and a project-scoped API key gets 403.
 
         Args:
           organization_role: The member's role on the organization, which covers its projects as the role
@@ -866,8 +867,8 @@ class AsyncUsersResource(AsyncAPIResource):
         projects, use `GET /api/v2/projects`.
 
         Args:
-          include_total: Return `total_size`, a count of every row matching the filter. It is a second
-              query on every page, so it is off unless asked for.
+          include_total: Include `total_size`, the count of matching items. Adds latency, so leave it off
+              unless you need it.
 
           name: Filter by an exact project name.
 
@@ -983,7 +984,8 @@ class AsyncUsersResource(AsyncAPIResource):
         now.
 
         The changes apply together or not at all. Returns the member's grants
-        afterwards.
+        afterwards. Needs the `admin` role on the organization: other members get 404,
+        as if it didn't exist, and a project-scoped API key gets 403.
 
         Args:
           organization_role: The member's role on the organization, which covers its projects as the role
