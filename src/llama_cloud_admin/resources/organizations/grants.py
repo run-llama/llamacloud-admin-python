@@ -64,7 +64,8 @@ class GrantsResource(SyncAPIResource):
         Grant a member a role on the organization or one of its projects.
 
         Returns 409 when the member already holds a role at that scope; change that
-        grant instead.
+        grant instead. Needs the `admin` role on the organization: other members get
+        404, as if it didn't exist, and a project-scoped API key gets 403.
 
         Args:
           role: The role to grant.
@@ -117,6 +118,9 @@ class GrantsResource(SyncAPIResource):
     ) -> Grant:
         """
         Change the role a grant holds.
+
+        Needs the `admin` role on the organization: other members get 404, as if it
+        didn't exist, and a project-scoped API key gets 403.
 
         Args:
           role: The new role.
@@ -173,8 +177,8 @@ class GrantsResource(SyncAPIResource):
         Args:
           email: Only this pending invitation's grants.
 
-          include_total: Return `total_size`, a count of every row matching the filter. It is a second
-              query on every page, so it is off unless asked for.
+          include_total: Include `total_size`, the count of matching items. Adds latency, so leave it off
+              unless you need it.
 
           page_size: Number of items per page
 
@@ -236,7 +240,8 @@ class GrantsResource(SyncAPIResource):
         Delete a grant.
 
         Returns 409 when it is the member's last grant in the organization; remove the
-        member instead.
+        member instead. Needs the `admin` role on the organization: other members get
+        404, as if it didn't exist, and a project-scoped API key gets 403.
 
         Args:
           extra_headers: Send extra headers
@@ -304,7 +309,8 @@ class AsyncGrantsResource(AsyncAPIResource):
         Grant a member a role on the organization or one of its projects.
 
         Returns 409 when the member already holds a role at that scope; change that
-        grant instead.
+        grant instead. Needs the `admin` role on the organization: other members get
+        404, as if it didn't exist, and a project-scoped API key gets 403.
 
         Args:
           role: The role to grant.
@@ -357,6 +363,9 @@ class AsyncGrantsResource(AsyncAPIResource):
     ) -> Grant:
         """
         Change the role a grant holds.
+
+        Needs the `admin` role on the organization: other members get 404, as if it
+        didn't exist, and a project-scoped API key gets 403.
 
         Args:
           role: The new role.
@@ -413,8 +422,8 @@ class AsyncGrantsResource(AsyncAPIResource):
         Args:
           email: Only this pending invitation's grants.
 
-          include_total: Return `total_size`, a count of every row matching the filter. It is a second
-              query on every page, so it is off unless asked for.
+          include_total: Include `total_size`, the count of matching items. Adds latency, so leave it off
+              unless you need it.
 
           page_size: Number of items per page
 
@@ -476,7 +485,8 @@ class AsyncGrantsResource(AsyncAPIResource):
         Delete a grant.
 
         Returns 409 when it is the member's last grant in the organization; remove the
-        member instead.
+        member instead. Needs the `admin` role on the organization: other members get
+        404, as if it didn't exist, and a project-scoped API key gets 403.
 
         Args:
           extra_headers: Send extra headers
