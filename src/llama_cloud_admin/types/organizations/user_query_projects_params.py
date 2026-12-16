@@ -12,9 +12,9 @@ class UserQueryProjectsParams(TypedDict, total=False):
     organization_id: Required[str]
 
     include_total: bool
-    """Return `total_size`, a count of every row matching the filter.
+    """Include `total_size`, the count of matching items.
 
-    It is a second query on every page, so it is off unless asked for.
+    Adds latency, so leave it off unless you need it.
     """
 
     name: Optional[str]
