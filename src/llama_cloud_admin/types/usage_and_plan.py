@@ -124,6 +124,13 @@ class PlanRecurringCredit(BaseModel):
 
 
 class Plan(BaseModel):
+    can_view_statistics: bool
+    """Whether this plan tier may access the organization Statistics dashboard.
+
+    Mirrors the backend statistics_plans() allow-list so the frontend does not
+    duplicate the plan set.
+    """
+
     limits: PlanLimits
 
     name: Literal[
