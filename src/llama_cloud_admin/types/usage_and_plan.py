@@ -94,6 +94,12 @@ class PlanPaymentFailure(BaseModel):
     invoice_id: Optional[str] = None
     """The Stripe invoice whose payment failed. Null when the record has none."""
 
+    invoice_type: Optional[Literal["overage", "subscription", "unknown"]] = None
+    """
+    What the invoice bills: usage past the credit balance (`overage`), the plan's
+    fee (`subscription`), or `unknown` when the record doesn't say.
+    """
+
 
 class PlanRecurringCreditCreditType(BaseModel):
     id: str
