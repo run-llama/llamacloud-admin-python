@@ -179,6 +179,12 @@ class Plan(BaseModel):
     failure_count: Optional[int] = None
     """The number of payment failures for this organization"""
 
+    is_credit_pack_tax_added: Optional[bool] = None
+    """
+    Whether credit packs and auto-reloads that this organization buys now cost the
+    applicable sales tax on top of credit_pack_rate_usd_cents_per_1k.
+    """
+
     is_fallback: Optional[bool] = None
     """
     Whether the organization's plan failed to load; if so, the other fields hold the
